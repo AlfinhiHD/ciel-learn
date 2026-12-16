@@ -1,7 +1,7 @@
 # ciel-learn
 
 Structured Dicoding-style curriculum repository for **Ciel Life OS (`/learn`)**.  
-Content lives as Markdown, Quiz JSON, and Lab JSON loaded locally / from bundled snapshot / over GitHub (**0 MB in Neon DB**). Learner notes are stored inside Ciel's built-in **Saku Catatan Materi** (`life.learning_notes` + `.md` export).
+Content lives as Markdown, Quiz JSON, and Lab JSON loaded locally, from bundled snapshot, or over GitHub (**0 MB in Neon DB**). Learner notes live inside Ciel's built-in **Saku Catatan Materi** (`life.learning_notes` + `.md` export).
 
 ## Courses
 
@@ -21,16 +21,17 @@ ciel-learn/
     └── trading-teknikal-dan-risiko/      # Finance 2 (Menengah)
 ```
 
-## Authoring Standards (Summary — Full Spec in `course-architect` Skill)
-- **Fundamental-first & anti-mabuk:** Ideal 8–13 item per course (3–4 track); pecah jadi 2 course berjenjang (`Dasar` → `Menengah`) bila topik besar > 15 item.
-- **Faktual, detail & visual-first:** Setiap artikel wajib punya minimal 1 ` ```analogi ` (scene SVG sesuai domain di `MarkdownLesson.tsx`), 1 ` ```diagram `, tabel perbandingan bila relevan, gambar/SVG faktual siap zoom Lightbox (`ciel/public/assets/`), dan 2 poin **Saku Catatan (.md)**.
-- **Antigravity-first:** Untuk materi MCP/Skills/Agent, sertakan konfigurasi **Google Antigravity** (`mcp_config.json`) & guardrail `Needs approval`.
-- **Zero Notion policy:** Seluruh file diverifikasi bebas referensi Notion.
+## Playbook Standards (Full Spec in `course-architect` Skill)
+- **Fundamental-first & berjenjang:** Ideal 8-13 item per course (3-4 track); pecah jadi 2 course berjenjang (`Dasar` -> `Menengah`) bila topik > 15 item.
+- **Bahasa natural & nol em-dash:** Pakai Bahasa Indonesia mentor praktisi yang mengalir. Dilarang memakai em-dash (`\u2014`) di file mana pun (divalidasi otomatis oleh `validate-learn.mjs`).
+- **Sumber valid & video di modal:** Setiap artikel menyertakan `sources[]` ber-URL valid (docs resmi, repo, atau filing); `videoUrl` + `timestamps` tampil rapi lewat Modal Referensi.
+- **Visual lebar & Lightbox zoom:** Setiap artikel wajib punya minimal 1 ` ```analogi ` (stage lebar + Lightbox zoom, scene SVG akurat), 1 ` ```diagram `, tabel perbandingan bila relevan, & 2 poin **Saku Catatan (.md)** (Zero Notion).
+- **Kuis studi kasus & Lab 2-lapis:** Kuis berisi 6-8 soal skenario dengan 4 opsi realistis yang panjangnya seimbang. Lab memiliki `checks[]` deterministik dan rubrik `expectedHints[]` terlipat untuk evaluasi **Ciel AI**.
 
 ## Validate & Sync
 
 ```powershell
-# 1. Validate catalog, course.json, modules, quizzes, labs
+# 1. Validate catalog, course.json, sources, em-dash ban, modules, quizzes, labs
 node scripts/validate-learn.mjs
 
 # 2. Mirror ke snapshot Ciel sebelum build/deploy Vercel
