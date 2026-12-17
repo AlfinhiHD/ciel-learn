@@ -18,7 +18,9 @@ ciel-learn/
     ├── ai-mastery-agent-dan-mcp/         # AI Mastery 2 (Menengah)
     ├── orca-ade-multi-agent/
     ├── investasi-saham-etf-fundamental/  # Finance 1 (Dasar)
-    └── trading-teknikal-dan-risiko/      # Finance 2 (Menengah)
+    ├── trading-teknikal-dan-risiko/      # Finance 2 (Menengah)
+    ├── fde-dasar-field-dan-ai/           # FDE 1 (Dasar)
+    └── fde-menengah-eval-dan-production/ # FDE 2 (Menengah)
 ```
 
 ## Playbook Standards (Full Spec in `course-architect` Skill)
